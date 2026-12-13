@@ -1,33 +1,64 @@
-# Rumbo · Mapa interactivo de Tijuana
+# Mapa de lugares con reseñas — Frontend II
 
-Base del equipo con Vue 3, Vite, Vue Router, Pinia y Leaflet. Los tres lugares son ejemplos con coordenadas aproximadas. Los mapas de OpenStreetMap requieren conexión a internet.
+Proyecto en **React + Vite** con **Leaflet** y tiles de **OpenStreetMap**.
 
-## Desarrollo local
+## Cómo correrlo en VS Code
 
-Usa Node.js 22.12 o superior de la rama 22, o Node 24. Desde la carpeta que contiene package.json ejecuta:
+1. Descomprime el archivo ZIP.
+2. En VS Code abre la carpeta `frontend-ii-mapa-lugares` con **Archivo > Abrir carpeta**.
+3. Abre **una sola terminal** en VS Code con `Ctrl + ñ` o `Terminal > New Terminal`.
+4. En esa misma terminal, dentro de la carpeta del proyecto, ejecuta:
 
-```sh
-npm ci
+```bash
+npm install
 npm run dev
 ```
 
-Abre la URL que muestra Vite. Para probar la versión de producción ejecuta npm run build y después npm run preview.
+5. Abre en tu navegador la dirección que muestre Vite, normalmente:
 
-## Estructura
+```text
+http://localhost:5173
+```
 
-- src/main.js registra Pinia y Vue Router.
-- src/router/index.js define / y /place/:id.
-- src/views/Explore.vue muestra el listado y el mapa.
-- src/views/Place.vue busca por ID y maneja lugares inexistentes.
-- src/components/MapPanel.vue dibuja los marcadores por categoría.
-- src/stores/places.js contiene los datos de ejemplo. Los ID son cadenas y coords usa [latitud, longitud].
+6. Para detener el servidor, regresa a la misma terminal y presiona `Ctrl + C`.
 
-## Trabajo en equipo
+> No necesitas una terminal nueva para cada comando. Solo usa la misma terminal y asegúrate de estar dentro de la carpeta del proyecto.
 
-Después del primer commit en main, cada integrante crea su rama desde main actualizada, sube sus cambios y abre un Pull Request hacia main. Revisar la compilación antes de integrar los cambios aprobados. Quedan para las siguientes contribuciones el formulario de alta, las fotos, las reseñas y la persistencia.
+## Requisitos cumplidos
 
-## Vercel
+- [x] Mapa interactivo con Leaflet y tiles de OpenStreetMap.
+- [x] Marcadores con color e ícono según la categoría: restaurante, parque, museo, café, playa e histórico.
+- [x] Agregar un lugar haciendo clic en el mapa.
+- [x] Formulario con nombre, categoría, descripción y foto por URL o archivo convertido a base64.
+- [x] Panel lateral con listado sincronizado:
+  - Al seleccionar una tarjeta, el mapa se centra en el lugar.
+  - Al seleccionar un marcador, la tarjeta correspondiente se desplaza a la vista.
+- [x] Reseñas por lugar con autor, calificación, comentario, fecha y promedio calculado.
+- [x] Filtros por categoría, calificación mínima y texto.
+- [x] Vista de detalle en la ruta `/place/:id`, con foto, ubicación, promedio y reseñas.
+- [x] Editar y eliminar lugares propios.
+  - Los lugares precargados están protegidos.
+  - Los lugares que agregues aparecen como **“Mi lugar”** y sí se pueden editar/eliminar.
+- [x] Persistencia en `localStorage`.
+- [x] **32 lugares precargados** de Tijuana y alrededores, cada uno con reseñas iniciales.
 
-Importar Pons13/Mapa-interactivo desde GitHub. Seleccionar Vite, raíz del repositorio, comando npm run build y salida dist. Usar main para producción. vercel.json permite abrir rutas internas directamente.
+## Estructura principal
 
-Comprobar que / muestra tres marcadores, que al seleccionar uno se abre su detalle, que /place/1 funciona al recargar y que /place/999 permite volver al listado. Compartir la URL de producción después de integrar los cambios del equipo.
+```text
+frontend-ii-mapa-lugares/
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── App.jsx
+    ├── main.jsx
+    ├── styles.css
+    └── data/
+        └── seedPlaces.js
+```
+
+## Notas para la exposición
+
+- La foto por archivo se reduce en el navegador y se guarda como **base64** dentro de `localStorage`, para no llenar el almacenamiento con imágenes enormes.
+- El botón **Restablecer datos** vuelve a cargar los 32 lugares precargados y borra los cambios guardados.
+- La ruta de detalle usa React Router: por ejemplo, `/place/cecut`.
